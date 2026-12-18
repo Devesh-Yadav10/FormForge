@@ -7,6 +7,11 @@ COPY packages/engine/package.json packages/engine/
 COPY apps/api/package.json apps/api/
 COPY apps/web/package.json apps/web/
 RUN npm ci --ignore-scripts
+COPY packages/engine packages/engine
+RUN npm run build --workspace=@dfb/engine
+COPY apps/api/src/seed/sample.ts apps/api/src/seed/
+COPY apps/api/src/services/analytics.ts apps/api/src/services/
+COPY apps/api/src/db/store.ts apps/api/src/db/
 COPY apps/web apps/web
 RUN npm run build --workspace=@dfb/web
 
