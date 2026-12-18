@@ -40,11 +40,12 @@ export function AuthPage() {
         <label className="field"><span>Password</span>
           <input type="password" minLength={mode === "register" ? 8 : 1} autoComplete={mode === "register" ? "new-password" : "current-password"} value={password} onChange={(e) => setPassword(e.target.value)} required /></label>
         {error && <p className="error">{error}</p>}
+        <div className="auth-actions">
         <button className="primary" type="submit">{mode === "login" ? "Log in" : "Create account"}</button>
-        <button type="button" className="link" onClick={() => setMode(mode === "login" ? "register" : "login")}>
-          {mode === "login" ? "Need an account? Register" : "Already registered? Log in"}
+        <button type="button" className="auth-switch" onClick={() => {setError(""); setMode(mode === "login" ? "register" : "login");}}>
+          {mode === "login" ? "Register" : "Log in"}
         </button>
-
+        </div>
       </form>
     </main>
   );

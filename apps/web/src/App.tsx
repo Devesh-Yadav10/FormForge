@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { Link, Navigate, Route, Routes, useNavigate, useParams } from "react-router-dom";
 import { clearSession, getUser } from "./api";
+import { ProfileMenu } from "./components/ProfileMenu";
 import { ThemeToggle } from "./components/Theme";
 import { GuidePage } from "./pages/Guide";
 import { AuthPage } from "./pages/Auth";
@@ -15,7 +16,6 @@ import { AnalyticsPage } from "./pages/Analytics";
 import { PublicFormPage } from "./pages/PublicForm";
 
 function Shell({ children }: { children: React.ReactNode }) {
-  const navigate = useNavigate();
   const user = getUser();
   if (!user) return <Navigate to="/login" replace />;
   return (
@@ -26,10 +26,7 @@ function Shell({ children }: { children: React.ReactNode }) {
           <Link to="/">Forms</Link>
           <Link to="/rules">Rules playground</Link>
           <Link to="/guide">Guide</Link>
-          <ThemeToggle />
-          {import.meta.env.MODE !== "demo" && <>
-          <span className="muted">{user.name}</span>
-          <button type="button" onClick={() => { navigate("/logout"); }}>Log out</button></>}
+          <div className="user-actions"><ThemeToggle /><ProfileMenu name={user.name} /></div>
         </nav>
       </header>
       {children}
