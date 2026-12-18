@@ -1,0 +1,33 @@
+{
+  "description": "Form-building platform with a hand-written graph engine, rule expression engine, immutable versioning and idempotent submissions.",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "name": "dynamic-form-builder",
+  "private": true,
+  "scripts": {
+    "build": "npm run build --workspace=@dfb/engine && npm run build --workspace=@dfb/api && npm run build --workspace=@dfb/web",
+    "dev": "npm run dev --workspace=@dfb/api",
+    "dev:web": "npm run dev --workspace=@dfb/web",
+    "lint": "npm run lint --workspaces --if-present",
+    "seed": "npm run seed --workspace=@dfb/api",
+    "test": "npm run test -w @dfb/engine && vitest run tests/api.test.ts",
+    "prelint": "npm run build -w @dfb/engine",
+    "predev": "npm run build -w @dfb/engine",
+    "pretest": "npm run build -w @dfb/engine",
+    "coverage": "npm run test -w @dfb/engine -- --coverage --coverage.thresholds.lines=85",
+    "start": "node apps/api/dist/index.js",
+    "benchmark": "node benchmarks/run.mjs"
+  },
+  "version": "1.0.0",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "devDependencies": {
+    "@types/supertest": "^7.2.1",
+    "@vitest/coverage-v8": "^4.1.0",
+    "supertest": "^7.3.2",
+    "vitest": "^4.1.0"
+  }
+}

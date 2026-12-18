@@ -1,0 +1,42 @@
+.guide {display:grid; grid-template-columns:220px minmax(0,1fr); gap:clamp(24px,5vw,72px); padding-top:42px;}
+.guide aside nav {position:sticky; top:28px; display:grid; gap:4px; font-size:.92rem;}
+.guide aside strong {padding:10px;}
+.guide aside a {padding:9px; color:var(--secondary); border-radius:8px;}
+.guide aside a:hover {background:var(--tint); color:var(--accent); text-decoration:none;}
+.guide aside span {font:12px monospace; color:var(--accent); margin-right:10px;}
+.guide article {min-width:0; max-width:780px; line-height:1.68; overflow-wrap:anywhere;}
+.guide td {vertical-align:top;}
+.guide td code {overflow-wrap:anywhere;}
+@media(max-width:540px) {
+  .guide :is(th,td) {padding:8px 6px; font-size:.875rem;}
+  .guide #questions th:first-child {width:35%;}
+  .guide #workflow td:last-child {white-space:nowrap;}
+  .guide #workflow td:nth-child(2) {width:39%;}
+}
+.guide header {padding:clamp(18px,4vw,40px); border-radius:20px; background:var(--tint);}
+.guide small {color:var(--accent); font-weight:700; letter-spacing:.12em;}
+.guide h1 {font-size:clamp(1.85rem,4vw,2.85rem); letter-spacing:-.04em; line-height:1.12; margin:12px 0;}
+.guide h2 {line-height:1.3; letter-spacing:-.025em; margin-top:0;}
+.guide h3 {margin:24px 0 6px;}
+.guide section {padding:32px 0; border-bottom:1px solid var(--line); scroll-margin-top:8px;}
+.guide p,.guide li {color:var(--secondary);}
+.guide li {padding:3px 0 6px 5px;}
+.guide li::marker {color:var(--accent); font-weight:700;}
+.guide ol,.guide ul {padding-left:20px;}
+.guide .tip {background:var(--tint); border-left:3px solid var(--accent); border-radius:0 10px 10px 0; padding:14px 18px;}
+.guide a,.guide code {color:var(--accent);}
+.guide pre {padding:16px; background:#11213a; border-radius:10px; white-space:pre-wrap; overflow-wrap:anywhere;}
+.guide pre code {color:#c5e7ff;}
+.guide details {border-bottom:1px solid var(--line); padding:16px 0;}
+.guide summary {font-weight:600; cursor:pointer;}
+.branch-demo {background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:clamp(12px,3vw,24px);}
+.branch-demo label {margin-top:12px;}
+.branch-demo input {flex:1; accent-color:var(--accent);}
+.branch-demo p {margin-bottom:0;}
+.diagram {display:grid; justify-items:center; text-align:center; margin:18px auto; font-size:.92rem; gap:10px;}
+.diagram strong,.diagram>div:first-child {background:var(--tint); padding:6px 16px; border-radius:9px;}
+.paths {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; width:100%;}
+.paths>div {display:grid; align-content:center; gap:6px; padding:12px 6px; color:var(--secondary); border:1px dashed var(--line); border-radius:12px;}
+.paths .taken {color:var(--accent); border:2px solid currentColor; background:var(--tint);}
+.paths span {font-family:monospace;}
+@media(max-width:780px){.guide {display:block; padding-top:14px;} .guide aside nav {display:flex; overflow:auto; white-space:nowrap; margin-bottom:14px;} .guide aside strong {display:none;}}
