@@ -38,11 +38,17 @@ function BranchExample() {
   </div>;
 }
 
+function jump(event: React.MouseEvent<HTMLAnchorElement>) {
+  if (import.meta.env.MODE !== "demo") return;
+  event.preventDefault();
+  document.getElementById(event.currentTarget.hash.slice(1))?.scrollIntoView();
+}
+
 export function GuidePage() {
   const signedIn = !!getUser();
   return <main className="wide guide">
     <aside><nav aria-label="Guide chapters"><strong>On this page</strong>
-      {chapters.map(([id,label],i) => <a key={id} href={"#"+id}><span>0{i+1}</span>{label}</a>)}
+      {chapters.map(([id,label],i) => <a onClick={jump} key={id} href={"#"+id}><span>0{i+1}</span>{label}</a>)}
     </nav></aside>
     <article>
       <header>
@@ -50,7 +56,7 @@ export function GuidePage() {
         <h1>Build a form that adapts to answers</h1>
         <p>Follow a job application from the first question to the first response. Try the example below to see how each answer changes the next step.</p>
         <div className="row"><Link className="button" to={signedIn ? "/" : "/login"}>{signedIn ? "Open forms" : "Log in or register"}</Link>
-          <a href="#workflow">Try the branching example &darr;</a></div>
+          <a onClick={jump} href="#workflow">Try the branching example &darr;</a></div>
       </header>
 
       <section id="start"><h2>01 &nbsp; Create a form</h2>

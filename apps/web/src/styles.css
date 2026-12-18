@@ -91,3 +91,6 @@ button:disabled { opacity: .55; cursor: default; }
 [data-theme=dark] .react-flow__edge.selected .react-flow__edge-path { stroke:#64d9ff; stroke-width:3; }
 [data-theme=dark] .react-flow__edge-text { fill:#e8eef9; }
 [data-theme=dark] .react-flow__edge-textbg { fill:#263857; }
+
+.demo-bar { padding:10px 16px; background:var(--tint); color:var(--secondary); font-size:.9rem; text-align:center; }
+.demo-bar a { font-weight:600; }

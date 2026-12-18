@@ -26,10 +26,16 @@ export function SubmissionsPage() {
 
   const downloadCsv = async () => {
     const token = localStorage.getItem("dfb_token");
+    if (import.meta.env.MODE === "demo") {
+      const {demoCsv} = await import("../demo");
+      return download(demoCsv(id!));
+    }
     const res = await fetch(`${BASE}/api/forms/${id}/submissions/export?format=csv`, {
       headers: token ? { Authorization: `Bearer ${token}` } : {},
     });
-    const blob = await res.blob();
+    download(await res.blob());
+  };
+  const download = (blob: Blob) => {
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;

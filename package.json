@@ -17,7 +17,8 @@
     "pretest": "npm run build -w @dfb/engine",
     "coverage": "npm run test -w @dfb/engine -- --coverage --coverage.thresholds.lines=85",
     "start": "node apps/api/dist/index.js",
-    "benchmark": "node benchmarks/run.mjs"
+    "benchmark": "node benchmarks/run.mjs",
+    "build:demo": "npm run build -w @dfb/engine && npm run build -w @dfb/web -- --mode demo --base ./ --outDir dist-demo"
   },
   "version": "1.0.0",
   "workspaces": [

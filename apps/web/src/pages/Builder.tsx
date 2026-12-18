@@ -143,7 +143,7 @@ export function BuilderPage() {
       if (publish) {
         const result = await api<{version:{versionNumber:number}}>(
           `/api/forms/${saved.id}/publish`, {method:"POST", body:JSON.stringify({revision:saved.revision})});
-        notice = `Published version ${result.version.versionNumber}. Public link: /f/${saved.id}`;
+        notice = `Published version ${result.version.versionNumber}. ` + (import.meta.env.MODE === "demo" ? "Preview it in this browser." : "Public link: /f/" + saved.id);
         setForm({...saved,status:"published"});
       }
     } catch (err) {
@@ -275,7 +275,7 @@ export function BuilderPage() {
       {form.status === "published" && <Link to={`/f/${id}`}>Open published form</Link>}
       {message && <p className="notice">{message}</p>}
 
-      {!creating && <section className="card">
+      {!creating && import.meta.env.MODE !== "demo" && <section className="card">
         <h2>Collaborators</h2>
         <ul>{collaborators.map((c) => <li key={c.userId}>{c.name} ({c.email}) — {c.role}</li>)}</ul>
         {collaborators.length === 0 && <p className="muted">No collaborators yet.</p>}

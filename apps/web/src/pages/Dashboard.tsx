@@ -25,6 +25,13 @@ export function DashboardPage() {
   return (
     <main>
       <h1>Your forms</h1>
+      {import.meta.env.MODE === "demo" && forms.some(f => f.id === "sample") &&
+        <section className="card">
+          <h2>Try a branching form</h2>
+          <p>Open the job application simulator and change the work experience answer. Follow the trace to see why each question appears.</p>
+          <div className="row"><Link className="button" to="/forms/sample/simulate">Try simulator</Link>
+          <Link to="/forms/sample/graph">Explore workflow</Link></div>
+        </section>}
       {deleting && <DeleteFormDialog form={deleting} cancel={() => setDeleting(null)} deleted={() => {
         setForms(prev => prev.filter(f => f.id !== deleting.id));
         setDeleting(null);

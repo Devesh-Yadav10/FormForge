@@ -27,8 +27,9 @@ function Shell({ children }: { children: React.ReactNode }) {
           <Link to="/rules">Rules playground</Link>
           <Link to="/guide">Guide</Link>
           <ThemeToggle />
+          {import.meta.env.MODE !== "demo" && <>
           <span className="muted">{user.name}</span>
-          <button type="button" onClick={() => { navigate("/logout"); }}>Log out</button>
+          <button type="button" onClick={() => { navigate("/logout"); }}>Log out</button></>}
         </nav>
       </header>
       {children}
@@ -62,10 +63,15 @@ function Logout() {
 
 export default function App() {
   return (
+    <>
+    {import.meta.env.MODE === "demo" && <div className="demo-bar">
+      <Link to="/">FormForge demo</Link> &middot; Forms and responses stay in this browser. Use sample data only.{" "}
+      <a href="https://github.com/Devesh-Yadav10/FormForge" target="_blank" rel="noopener">View source</a>
+    </div>}
     <Routes>
       <Route path="/logout" element={<Logout />} />
       <Route path="/guide" element={<GuideRoute />} />
-      <Route path="/login" element={<><GuestHeader /><AuthPage /></>} />
+      <Route path="/login" element={import.meta.env.MODE === "demo" ? <Navigate to="/" replace /> : <><GuestHeader /><AuthPage /></>} />
       <Route path="/f/:id" element={<><div className="theme-strip"><ThemeToggle /></div><PublicFormPage /></>} />
       <Route path="/" element={<Shell><DashboardPage /></Shell>} />
       <Route path="/rules" element={<Shell><RulesPlaygroundPage /></Shell>} />
@@ -76,6 +82,6 @@ export default function App() {
       <Route path="/forms/:id/submissions" element={<Shell><SubmissionsPage /></Shell>} />
       <Route path="/forms/:id/analytics" element={<Shell><AnalyticsPage /></Shell>} />
       <Route path="*" element={<Navigate to="/" replace />} />
-    </Routes>
+    </Routes></>
   );
 }

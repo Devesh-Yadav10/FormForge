@@ -1,5 +1,7 @@
 # FormForge
 
+[Try the interactive demo](https://devesh-yadav10.github.io/FormForge/) with the sample job application. This browser-only build stores forms and responses on your device. Use sample data. Accounts, collaboration and collecting responses across devices require the full server below. Build the demo separately with `npm run build:demo`.
+
 A form-building platform with its own **graph workflow engine**, **rule
 expression engine**, **immutable versioning**, **optimistic-locking
 collaboration**, and **idempotent submissions** — built to demonstrate real

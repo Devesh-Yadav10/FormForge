@@ -39,6 +39,10 @@ export class ApiError extends Error {
 }
 
 export async function api<T>(path: string, init: RequestInit = {}): Promise<T> {
+  if (import.meta.env.MODE === "demo") {
+    const { demoRequest } = await import("./demo");
+    return demoRequest(path,init) as T;
+  }
   const token = localStorage.getItem("dfb_token");
   const res = await fetch(`${BASE}${path}`, {
     ...init,
@@ -58,6 +62,7 @@ export async function api<T>(path: string, init: RequestInit = {}): Promise<T> {
 }
 
 export const getUser = (): User | null => {
+  if (import.meta.env.MODE === "demo") return {id:"demo",name:"Demo",email:""};
   try { return JSON.parse(localStorage.getItem("dfb_user") ?? "null") as User | null; }
   catch { return null; }
 };
