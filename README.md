@@ -36,6 +36,19 @@ backend engineering, not just CRUD.
 
 ## Architecture
 
+```mermaid
+flowchart LR
+  UI[React editor and respondent UI] --> API[Express REST API]
+  API --> E[Workflow and rule engines]
+  E --> V[Graph, expression and validation logic]
+  API --> R[Repository interface]
+  R --> P[(PostgreSQL)]
+  R --> M[In-memory development store]
+```
+
+The shared engine evaluates graph and rule behavior; storage is selected by API configuration. The separate browser-only demo does not use the hosted database.
+
+
 ```
 apps/web          React + TypeScript + Vite (React Flow graph editor)
 apps/api          Node.js + TypeScript + Express REST API
