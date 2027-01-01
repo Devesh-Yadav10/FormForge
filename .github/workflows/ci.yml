@@ -24,7 +24,14 @@ jobs:
       - run: npm ci
       - run: npm run lint
       - run: npm test
-      - run: npm run coverage
+      - name: Check coverage and export the engine inventory
+        run: npm run coverage -- --reporter=default --reporter=junit --outputFile.junit="$RUNNER_TEMP/engine.xml"
+      - name: Report missing or newly skipped engine tests
+        uses: Devesh-Yadav10/SuiteSentry@2ddb0b4884730ccf0adf638dc62417150f6509ce # v0.1.0
+        with:
+          baseline: .github/suitesentry/engine.xml
+          current: ${{ runner.temp }}/engine.xml
+          report-only: 'true'
       - run: npm run build
       - run: npm audit --omit=dev
       - run: docker compose up --build --wait

@@ -1,0 +1,29 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="SuiteSentry baseline">
+  <testcase classname="tests/expression.test.ts" name="expression engine &gt; evaluates the headline example" />
+  <testcase classname="tests/expression.test.ts" name="expression engine &gt; reports position-accurate parse errors" />
+  <testcase classname="tests/expression.test.ts" name="expression engine &gt; respects AND-over-OR precedence and NOT" />
+  <testcase classname="tests/expression.test.ts" name="expression engine &gt; short-circuits and marks skipped branches NOT_EVALUATED in the trace" />
+  <testcase classname="tests/expression.test.ts" name="expression engine &gt; supports all comparison operators and string/boolean literals" />
+  <testcase classname="tests/expression.test.ts" name="expression engine &gt; treats unanswered fields as false, never as a match" />
+  <testcase classname="tests/expression.test.ts" name="expression engine &gt; type-checks against known fields" />
+  <testcase classname="tests/graph.test.ts" name="graph engine &gt; activates only the taken branch, plus visibleWhen rules" />
+  <testcase classname="tests/graph.test.ts" name="graph engine &gt; detects a cycle and returns its path" />
+  <testcase classname="tests/graph.test.ts" name="graph engine &gt; finds unreachable questions and dead ends" />
+  <testcase classname="tests/graph.test.ts" name="graph engine &gt; resolves which questions a changed answer affects" />
+  <testcase classname="tests/graph.test.ts" name="graph engine &gt; topologically orders an acyclic graph" />
+  <testcase classname="tests/graph.test.ts" name="graph engine &gt; validates a well-formed graph cleanly" />
+  <testcase classname="tests/publish.test.ts" name="handles creation, reordering, removal and 102-node chains" />
+  <testcase classname="tests/publish.test.ts" name="rejects malformed branches and disconnected nodes" />
+  <testcase classname="tests/publish.test.ts" name="reports incomplete question definitions and rule failures" />
+  <testcase classname="tests/publish.test.ts" name="reports invalid rules, patterns and ranges" />
+  <testcase classname="tests/publish.test.ts" name="shares in-flight work and permits a retry after a failure" />
+  <testcase classname="tests/publish.test.ts" name="validates choices, dates, patterns and custom expressions" />
+  <testcase classname="tests/validation-versioning.test.ts" name="idempotency &gt; executes once per key and replays retries" />
+  <testcase classname="tests/validation-versioning.test.ts" name="idempotency &gt; rejects key reuse with a different payload" />
+  <testcase classname="tests/validation-versioning.test.ts" name="validation engine &gt; checks required, length, range and custom rules" />
+  <testcase classname="tests/validation-versioning.test.ts" name="validation engine &gt; never validates hidden questions" />
+  <testcase classname="tests/validation-versioning.test.ts" name="versioning &gt; diffs added/removed/changed questions, rules and title" />
+  <testcase classname="tests/validation-versioning.test.ts" name="versioning &gt; restores a version as an editable draft copy" />
+  <testcase classname="tests/validation-versioning.test.ts" name="versioning &gt; snapshots are immutable and independent of the draft" />
+</testsuite>
